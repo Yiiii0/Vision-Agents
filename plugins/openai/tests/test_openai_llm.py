@@ -6,6 +6,7 @@ from vision_agents.core.llm.events import (
     LLMResponseCompletedEvent,
 )
 from vision_agents.plugins.openai import events
+from vision_agents.plugins.openai.forge_llm import ForgeLLM
 from vision_agents.plugins.openai.openai_llm import OpenAILLM
 
 load_dotenv()
@@ -35,6 +36,25 @@ class TestOpenAILLM:
         ]
         messages2 = OpenAILLM._normalize_message(advanced)
         assert messages2[0].original is not None
+
+    @pytest.mark.asyncio
+    async def test_forge_llm_defaults(self, monkeypatch: pytest.MonkeyPatch):
+        monkeypatch.setenv("FORGE_API_KEY", "test-key")
+        monkeypatch.delenv("FORGE_API_BASE", raising=False)
+        llm = ForgeLLM()
+        assert llm.model == "OpenAI/gpt-4o-mini"
+        assert str(llm._client.base_url).startswith(
+            "https://api.forge.tensorblock.co/v1"
+        )
+        await llm.close()
+
+    @pytest.mark.asyncio
+    async def test_forge_llm_custom_base_url(self, monkeypatch: pytest.MonkeyPatch):
+        monkeypatch.setenv("FORGE_API_KEY", "test-key")
+        monkeypatch.setenv("FORGE_API_BASE", "https://custom.forge.example/v1")
+        llm = ForgeLLM(model="OpenAI/gpt-4.1-mini")
+        assert str(llm._client.base_url).startswith("https://custom.forge.example/v1")
+        await llm.close()
 
     @pytest.fixture
     async def llm(self):

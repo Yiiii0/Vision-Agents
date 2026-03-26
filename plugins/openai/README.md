@@ -90,6 +90,20 @@ agent = Agent(
 
 For full code, see [examples/qwen_vl_example](examples/qwen_vl_example/README.md).
 
+### Forge LLM (Chat Completions)
+
+Use `openai.ForgeLLM` for Forge's OpenAI-compatible `/v1/chat/completions` endpoint.
+
+```python
+from vision_agents.plugins import openai
+
+llm = openai.ForgeLLM(model="OpenAI/gpt-4o-mini")
+```
+
+Environment variables:
+- `FORGE_API_KEY` (required)
+- `FORGE_API_BASE` (optional, defaults to `https://api.forge.tensorblock.co/v1`)
+
 ## Function Calling
 
 The `LLM` and `Realtime` APIs support function calling, allowing the assistant to invoke custom functions you define.

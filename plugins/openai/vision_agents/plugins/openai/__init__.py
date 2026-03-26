@@ -4,8 +4,16 @@ from .chat_completions.chat_completions_llm import (
 from .chat_completions.chat_completions_vlm import (
     ChatCompletionsVLM as ChatCompletionsVLM,
 )
+from .forge_llm import ForgeLLM as ForgeLLM
 from .openai_llm import OpenAILLM as LLM
 from .openai_realtime import Realtime
 from .tts import TTS
 
-__all__ = ["Realtime", "LLM", "TTS", "ChatCompletionsLLM", "ChatCompletionsVLM"]
+__all__ = [
+    "Realtime",
+    "LLM",
+    "TTS",
+    "ChatCompletionsLLM",
+    "ChatCompletionsVLM",
+    "ForgeLLM",
+]
